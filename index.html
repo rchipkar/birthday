@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday</title>
+    <style>
+      :root{
+        --bg1:#ffd1dc;
+        --bg2:#fff2cc;
+        --bg3:#d9c7ff;
+        --card: rgba(255,255,255,0.72);
+        --card2: rgba(255,255,255,0.55);
+        --text:#1a1a1a;
+        --muted:#5a5a5a;
+        --border: rgba(0,0,0,0.12);
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        --radius: 18px;
+      }
+
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color:var(--text);
+        background: linear-gradient(180deg, var(--bg1), var(--bg2), var(--bg3));
+        min-height:100vh;
+      }
+
+      .wrap{
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 22px 16px 40px;
+        position: relative;
+      }
+
+      .card{
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+      }
+
+      .cardHeader{
+        padding: 18px 18px 10px;
+      }
+
+      .cardTitle{
+        font-weight: 700;
+        font-size: 18px;
+        display:flex;
+        align-items:center;
+        gap:10px;
+      }
+
+      .cardDesc{
+        margin-top:6px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height:1.4;
+      }
+
+      .cardBody{
+        padding: 0 18px 18px;
+      }
+
+      .pill{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card2);
+      }
+
+      header{
+        display:flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      h1{
+        margin: 10px 0 0;
+        font-size: 34px;
+        line-height:1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .sub{
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 620px;
+      }
+
+      .row{
+        display:flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items:center;
+      }
+
+      .btn{
+        border:1px solid var(--border);
+        background: rgba(255,255,255,0.85);
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-weight: 600;
+        cursor:pointer;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      }
+      .btn:hover{ transform: translateY(-1px); }
+      .btn:active{ transform: translateY(0px); }
+
+      .btnPrimary{
+        background: rgba(20,20,20,0.92);
+        color: #fff;
+        border-color: rgba(20,20,20,0.65);
+      }
+
+      .btnGhost{
+        background: transparent;
+      }
+
+      .grid4{
+        display:grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      @media (min-width: 700px){
+        header{ flex-direction: row; align-items:flex-end; justify-content: space-between; }
+        .grid4{ grid-template-columns: repeat(4, 1fr); }
+      }
+
+      .tile{
+        background: rgba(255,255,255,0.55);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 10px;
+        text-align:center;
+      }
+      .tileNum{ font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .tileLab{ margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+      .section{
+        margin-top: 14px;
+      }
+
+      .divider{
+        height: 1px;
+        background: rgba(0,0,0,0.08);
+        margin: 14px 0;
+      }
+
+      /* hearts */
+      .hearts{
+        position:absolute;
+        inset:0;
+        overflow:hidden;
+        pointer-events:none;
+      }
+      .heart{
+        position:absolute;
+        bottom:-40px;
+        font-size: 18px;
+        opacity: 0.18;
+        animation: floatUp linear infinite;
+      }
+      @keyframes floatUp{
+        from{ transform: translateY(0); }
+        to{ transform: translateY(-120vh); }
+      }
+
+      /* confetti canvas */
+      #confetti{
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        pointer-events:none;
+      }
+
+      /* cake */
+      .cakeArea{
+        background: rgba(255,255,255,0.55);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+      }
+      .candles{
+        display:flex;
+        justify-content:center;
+        gap: 14px;
+        margin-top: 6px;
+      }
+      .candle{
+        display:flex;
+        flex-direction: column;
+        align-items:center;
+        gap: 6px;
+      }
+      .flame{
+        width: 14px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba(255,180,0,0.85);
+        filter: blur(0.3px);
+        box-shadow: 0 0 22px rgba(255,170,0,0.55);
+        animation: flicker 0.9s ease-in-out infinite;
+      }
+      .flame.off{ opacity:0; transform: translateY(8px) scale(0.8); }
+      @keyframes flicker{
+        0%{ transform: translateY(0) scale(1); }
+        50%{ transform: translateY(1px) scale(0.94); }
+        100%{ transform: translateY(0) scale(1); }
+      }
+      .stick{
+        width: 10px;
+        height: 40px;
+        border-radius: 8px;
+        background: rgba(255,120,160,0.55);
+        border: 1px solid rgba(0,0,0,0.08);
+      }
+      .meter{
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(0,0,0,0.08);
+        overflow:hidden;
+        margin-top: 14px;
+      }
+      .meterFill{
+        height:100%;
+        width: 0%;
+        background: rgba(0,0,0,0.65);
+      }
+      .meterRow{
+        display:flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      /* tabs */
+      .tabs{
+        margin-top: 12px;
+      }
+      .tabBar{
+        display:grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      @media (min-width: 700px){
+        .tabBar{ grid-template-columns: repeat(4, 1fr); }
+      }
+      .tabBtn{
+        width:100%;
+        border-radius: 14px;
+        padding: 10px 10px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.7);
+        font-weight: 700;
+        cursor:pointer;
+      }
+      .tabBtn.active{
+        background: rgba(20,20,20,0.92);
+        color:#fff;
+        border-color: rgba(20,20,20,0.65);
+      }
+      .tabPanel{
+        margin-top: 12px;
+      }
+      .hide{ display:none; }
+
+      /* envelope */
+      .envelopeBtn{
+        width:100%;
+        text-align:left;
+        padding: 16px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.7);
+        cursor:pointer;
+      }
+      .badge{
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.6);
+      }
+      .letter{
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background: rgba(0,0,0,0.04);
+        font-size: 14px;
+        line-height:1.55;
+        color: #2a2a2a;
+      }
+
+      /* gallery */
+      .galleryMain{
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        overflow:hidden;
+        background: rgba(255,255,255,0.65);
+      }
+      .galleryMain img{
+        width:100%;
+        height: 280px;
+        object-fit: cover;
+        display:block;
+      }
+      .galleryCap{
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .thumbs{
+        display:grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+      @media (min-width:700px){
+        .thumbs{ grid-template-columns: repeat(4, 1fr); }
+      }
+      .thumb{
+        border-radius: 14px;
+        overflow:hidden;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.5);
+        cursor:pointer;
+      }
+      .thumb img{
+        width:100%;
+        height: 90px;
+        object-fit: cover;
+        display:block;
+      }
+      .thumb.active{ outline: 2px solid rgba(0,0,0,0.25); }
+
+      /* jar */
+      .jarRow{
+        display:flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .input{
+        flex: 1;
+        min-width: 220px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.7);
+        font-size: 14px;
+      }
+      .chipRow{
+        display:flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .chip{
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.7);
+        max-width: 100%;
+        white-space: nowrap;
+        overflow:hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* quiz */
+      .qBox{
+        padding: 14px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.65);
+      }
+      .answers{
+        margin-top: 10px;
+        display:grid;
+        gap: 8px;
+      }
+      .ansBtn{
+        text-align:left;
+        border-radius: 14px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.8);
+        cursor:pointer;
+        font-weight: 700;
+      }
+      .ansBtn.good{
+        background: rgba(30,180,120,0.22);
+        border-color: rgba(30,180,120,0.35);
+      }
+      .ansBtn.bad{
+        background: rgba(240,80,80,0.18);
+        border-color: rgba(240,80,80,0.3);
+      }
+      .reveal{
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(0,0,0,0.04);
+        font-size: 14px;
+      }
+
+      footer{
+        text-align:center;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <canvas id="confetti"></canvas>
+      <div class="hearts" id="hearts"></div>
+
+      <header>
+        <div>
+          <div class="pill">Birthday website</div>
+          <h1 id="heroTitle">Hey Shawty, it is your birthday</h1>
+          <p class="sub">Scroll down to celebrate. I made this so you feel me right next to you.</p>
+        </div>
+        <div class="row">
+          <button class="btn btnPrimary" id="btnScroll">Scroll down to celebrate</button>
+          <button class="btn" id="btnConfetti">Confetti</button>
+        </div>
+      </header>
+
+      <div class="card section">
+        <div class="cardHeader">
+          <div class="cardTitle">For <span id="theirName"></span></div>
+          <div class="cardDesc">A little countdown, just because.</div>
+        </div>
+        <div class="cardBody">
+          <div class="grid4">
+            <div class="tile"><div class="tileNum" id="d">0</div><div class="tileLab">Days</div></div>
+            <div class="tile"><div class="tileNum" id="h">0</div><div class="tileLab">Hours</div></div>
+            <div class="tile"><div class="tileNum" id="m">0</div><div class="tileLab">Minutes</div></div>
+            <div class="tile"><div class="tileNum" id="s">0</div><div class="tileLab">Seconds</div></div>
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <span class="pill">Distance temporary</span>
+            <span class="pill">Us permanent</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="cardHeader">
+          <div class="cardTitle">A video for you</div>
+          <div class="cardDesc">Coming soon. I will add it here once I upload it.</div>
+        </div>
+        <div class="cardBody">
+          <div class="pill">Video placeholder</div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="cardHeader">
+          <div class="cardTitle">Blow out the candles</div>
+          <div class="cardDesc">Turn on your mic and blow. Each blow puts out one candle. If mic is blocked, use the I blew button.</div>
+        </div>
+        <div class="cardBody">
+          <div class="cakeArea">
+            <div class="candles" id="candles"></div>
+
+            <div class="meter">
+              <div class="meterFill" id="meterFill"></div>
+            </div>
+            <div class="meterRow">
+              <span>Mic level</span>
+              <span id="meterVal">0%</span>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <button class="btn btnPrimary" id="btnMic">Turn on mic</button>
+              <button class="btn" id="btnBlew">I blew</button>
+              <button class="btn btnGhost" id="btnResetCake">Reset</button>
+            </div>
+
+            <div id="wishBox" class="reveal" style="display:none; text-align:center; margin-top:12px">
+              <div style="font-weight:800">Make a wish</div>
+              <div style="color:var(--muted); margin-top:4px">Now it is officially birthday time.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gifts"></div>
+
+      <div class="card section">
+        <div class="cardHeader">
+          <div class="cardTitle">Gift time</div>
+          <div class="cardDesc">Open them slowly. Replay them whenever you miss me.</div>
+        </div>
+        <div class="cardBody">
+          <div class="tabs">
+            <div class="tabBar">
+              <button class="tabBtn active" data-tab="letter">Envelope</button>
+              <button class="tabBtn" data-tab="gallery">Gallery</button>
+              <button class="tabBtn" data-tab="jar">Jar</button>
+              <button class="tabBtn" data-tab="quiz">Quiz</button>
+            </div>
+
+            <div class="tabPanel" id="tab-letter">
+              <button class="envelopeBtn" id="envelopeBtn">
+                <div class="row" style="justify-content:space-between">
+                  <div>
+                    <div style="color:var(--muted); font-size:13px">From <span id="yourName"></span></div>
+                    <div style="margin-top:6px; font-size:18px; font-weight:800">Happy Birthday, <span id="theirName2"></span></div>
+                  </div>
+                  <span class="badge" id="sealBadge">Sealed</span>
+                </div>
+
+                <div class="letter" id="letterBox" style="display:none">
+                  <p style="margin:0 0 10px">Hey Shawty, it is your birthday.</p>
+                  <p style="margin:0 0 10px">I wish I could steal a minute from every hour just to hold you and say this in person.</p>
+                  <p style="margin:0 0 10px">I am proud of you. I am grateful for you. And I am not going anywhere.</p>
+                  <p style="margin:0; font-weight:800">Now keep going. Your gifts are waiting.</p>
+                </div>
+
+                <div style="margin-top:12px; color:var(--muted); font-size:12px">Tap to open or close</div>
+              </button>
+            </div>
+
+            <div class="tabPanel hide" id="tab-gallery">
+              <div class="galleryMain">
+                <img id="mainImg" alt="memory" />
+                <div class="galleryCap" id="mainCap"></div>
+              </div>
+              <div class="thumbs" id="thumbs"></div>
+
+              <div class="card section" style="margin-top:12px">
+                <div class="cardHeader">
+                  <div class="cardTitle">Notes</div>
+                  <div class="cardDesc">Tap through. Each one is real.</div>
+                </div>
+                <div class="cardBody">
+                  <div class="qBox">
+                    <div style="color:var(--muted); font-size:12px" id="noteIndex"></div>
+                    <div style="margin-top:8px; font-size:16px; font-weight:900" id="noteTitle"></div>
+                    <div style="margin-top:8px; color:var(--muted); font-size:14px; line-height:1.55" id="noteBody"></div>
+                  </div>
+                  <div class="row" style="margin-top:10px; justify-content:space-between">
+                    <button class="btn" id="notePrev">Previous</button>
+                    <button class="btn btnPrimary" id="noteNext">Next</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabPanel hide" id="tab-jar">
+              <div class="qBox">
+                <div style="color:var(--muted); font-size:13px">Add tiny moments. Pick one whenever you miss each other.</div>
+                <div class="jarRow" style="margin-top:10px">
+                  <input class="input" id="jarInput" placeholder="Add a moment or a promise" />
+                  <button class="btn btnPrimary" id="jarAdd">Add</button>
+                  <button class="btn" id="jarPick">Pick one</button>
+                </div>
+
+                <div class="reveal" id="jarPicked" style="display:none; margin-top:12px">
+                  <div style="color:var(--muted); font-size:12px">Today’s pick</div>
+                  <div style="margin-top:4px; font-weight:900" id="jarPickedText"></div>
+                </div>
+
+                <div class="row" style="justify-content:space-between; margin-top:12px">
+                  <div style="color:var(--muted); font-size:12px">In the jar</div>
+                  <span class="badge" id="jarCount">0</span>
+                </div>
+                <div class="chipRow" id="jarChips"></div>
+              </div>
+            </div>
+
+            <div class="tabPanel hide" id="tab-quiz">
+              <div class="qBox">
+                <div class="row" style="justify-content:space-between">
+                  <div style="color:var(--muted); font-size:12px" id="quizProg"></div>
+                  <span class="badge" id="quizScore">Score 0</span>
+                </div>
+
+                <div style="margin-top:8px; font-weight:900" id="quizQ"></div>
+                <div class="answers" id="quizA"></div>
+
+                <div class="reveal" id="quizReveal" style="display:none"></div>
+
+                <div class="row" style="justify-content:space-between; margin-top:10px">
+                  <button class="btn" id="quizReplay">Replay</button>
+                  <button class="btn btnPrimary" id="quizNext" disabled>Next</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="cardHeader">
+          <div class="cardTitle">One last line</div>
+          <div class="cardDesc">Say it out loud.</div>
+        </div>
+        <div class="cardBody">
+          <div class="qBox">
+            <div style="color:var(--muted); font-size:13px">From <span id="yourName2"></span></div>
+            <div style="margin-top:10px; font-size:24px; font-weight:950; letter-spacing:-0.02em">
+              I choose you, again and again.
+            </div>
+            <div style="margin-top:10px; color:var(--muted); font-size:14px">
+              Happy birthday, <span id="theirName3"></span>.
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <button class="btn btnPrimary" id="btnConfetti2">Confetti</button>
+              <button class="btn" id="btnBackGifts">Back to gifts</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>Built with love. Edit names, photos, notes, and quiz in the code.</footer>
+    </div>
+
+    <script>
+      // CUSTOMIZE
+      const THEIR_NAME = "Your Person";
+      const YOUR_NAME = "You";
+      const DATE_TARGET_ISO = "2026-01-23T00:00:00"; // optional countdown date
+
+      const PHOTOS = [
+        { src: "https://images.unsplash.com/photo-1520975869010-1b3f56f5b8c1?auto=format&fit=crop&w=1200&q=80", caption: "The day I realized I was all in." },
+        { src: "https://images.unsplash.com/photo-1520975958225-15b4a63df6fa?auto=format&fit=crop&w=1200&q=80", caption: "One call that turned into hours." },
+        { src: "https://images.unsplash.com/photo-1520975746771-2b99a7a9f89f?auto=format&fit=crop&w=1200&q=80", caption: "Your laugh, my favorite soundtrack." },
+        { src: "https://images.unsplash.com/photo-1520975958357-049e9f6bb77b?auto=format&fit=crop&w=1200&q=80", caption: "Distance is real, so is us." }
+      ];
+
+      const NOTES = [
+        { title: "A promise", body: "No matter how far, I will keep showing up. In the small ways and the big ones. You are home to me." },
+        { title: "A thank you", body: "Thank you for choosing us on the hard days too. Thank you for making ordinary moments feel special." },
+        { title: "A wish", body: "I wish you a year that feels lighter, kinder, and full of reasons to smile. And I wish I get to witness it all." }
+      ];
+
+      const QUIZ = [
+        { q: "What is my favorite thing about you?", a: ["Your confidence","Your kindness","Your humor","Your ambition"], correct: 1, reveal: "It is the way you care. Even when nobody is watching." },
+        { q: "What do I miss the most?", a: ["Your voice","Your hugs","Your texts","Your advice"], correct: 1, reveal: "There is no substitute for a real hug. Soon." },
+        { q: "What is my biggest plan for us this year?", a: ["A surprise trip","More calls","A new routine","All of the above"], correct: 3, reveal: "All of the above. I want a year that feels closer." }
+      ];
+
+      // name fill
+      document.getElementById("theirName").textContent = THEIR_NAME;
+      document.getElementById("theirName2").textContent = THEIR_NAME;
+      document.getElementById("theirName3").textContent = THEIR_NAME;
+      document.getElementById("yourName").textContent = YOUR_NAME;
+      document.getElementById("yourName2").textContent = YOUR_NAME;
+
+      // hearts
+      const hearts = document.getElementById("hearts");
+      for (let i=0;i<18;i++){
+        const d=document.createElement("div");
+        d.className="heart";
+        d.textContent="❤";
+        d.style.left = (Math.random()*100) + "%";
+        d.style.animationDuration = (7 + Math.random()*7) + "s";
+        d.style.animationDelay = (Math.random()*2.5) + "s";
+        d.style.fontSize = (16 + Math.random()*22) + "px";
+        hearts.appendChild(d);
+      }
+
+      // countdown
+      function msToParts(ms){
+        const s = Math.max(0, Math.floor(ms/1000));
+        const days = Math.floor(s/86400);
+        const hours = Math.floor((s%86400)/3600);
+        const minutes = Math.floor((s%3600)/60);
+        const seconds = s%60;
+        return {days,hours,minutes,seconds};
+      }
+      const target = new Date(DATE_TARGET_ISO).getTime();
+      setInterval(()=>{
+        const diff = target - Date.now();
+        const p = msToParts(diff);
+        document.getElementById("d").textContent = p.days;
+        document.getElementById("h").textContent = p.hours;
+        document.getElementById("m").textContent = p.minutes;
+        document.getElementById("s").textContent = p.seconds;
+      }, 250);
+
+      // scroll buttons
+      const gifts = document.getElementById("gifts");
+      document.getElementById("btnScroll").onclick = () => gifts.scrollIntoView({behavior:"smooth", block:"start"});
+      document.getElementById("btnBackGifts").onclick = () => gifts.scrollIntoView({behavior:"smooth", block:"start"});
+
+      // tabs
+      function showTab(key){
+        document.querySelectorAll(".tabBtn").forEach(b => b.classList.toggle("active", b.dataset.tab===key));
+        document.querySelectorAll(".tabPanel").forEach(p => p.classList.add("hide"));
+        document.getElementById("tab-"+key).classList.remove("hide");
+      }
+      document.querySelectorAll(".tabBtn").forEach(b=>{
+        b.onclick = () => showTab(b.dataset.tab);
+      });
+
+      // envelope
+      let open=false;
+      const letterBox=document.getElementById("letterBox");
+      const seal=document.getElementById("sealBadge");
+      document.getElementById("envelopeBtn").onclick = () => {
+        open=!open;
+        letterBox.style.display = open ? "block" : "none";
+        seal.textContent = open ? "Opened" : "Sealed";
+        if(open) runConfetti();
+      };
+
+      // gallery
+      const mainImg=document.getElementById("mainImg");
+      const mainCap=document.getElementById("mainCap");
+      const thumbs=document.getElementById("thumbs");
+      let active=0;
+
+      function renderGallery(){
+        mainImg.src = PHOTOS[active].src;
+        mainCap.textContent = PHOTOS[active].caption;
+        thumbs.innerHTML="";
+        PHOTOS.forEach((p,i)=>{
+          const t=document.createElement("button");
+          t.className="thumb"+(i===active?" active":"");
+          t.innerHTML = `<img src="${p.src}" alt="thumb" />`;
+          t.onclick = () => { active=i; renderGallery(); };
+          thumbs.appendChild(t);
+        });
+      }
+      renderGallery();
+
+      // notes
+      let noteI=0;
+      function renderNote(){
+        document.getElementById("noteIndex").textContent = (noteI+1) + " of " + NOTES.length;
+        document.getElementById("noteTitle").textContent = NOTES[noteI].title;
+        document.getElementById("noteBody").textContent = NOTES[noteI].body;
+      }
+      document.getElementById("notePrev").onclick=()=>{ noteI=(noteI-1+NOTES.length)%NOTES.length; renderNote(); };
+      document.getElementById("noteNext").onclick=()=>{ noteI=(noteI+1)%NOTES.length; renderNote(); if(noteI===NOTES.length-1) runConfetti(); };
+      renderNote();
+
+      // memory jar
+      let jar = ["One more call even when you are tired","A screenshot of your laugh","A plan for our next meet"];
+      const jarInput=document.getElementById("jarInput");
+      const jarPicked=document.getElementById("jarPicked");
+      const jarPickedText=document.getElementById("jarPickedText");
+      const jarCount=document.getElementById("jarCount");
+      const jarChips=document.getElementById("jarChips");
+
+      function renderJar(){
+        jarCount.textContent = jar.length;
+        jarChips.innerHTML="";
+        jar.slice(0,10).forEach(x=>{
+          const c=document.createElement("div");
+          c.className="chip";
+          c.textContent=x;
+          jarChips.appendChild(c);
+        });
+        if(jar.length>10){
+          const c=document.createElement("div");
+          c.className="chip";
+          c.textContent="+"+(jar.length-10)+" more";
+          jarChips.appendChild(c);
+        }
+      }
+      document.getElementById("jarAdd").onclick=()=>{
+        const t = jarInput.value.trim();
+        if(!t) return;
+        jar.unshift(t);
+        jarInput.value="";
+        renderJar();
+      };
+      document.getElementById("jarPick").onclick=()=>{
+        if(jar.length===0) return;
+        const i = Math.floor(Math.random()*jar.length);
+        jarPickedText.textContent = jar[i];
+        jarPicked.style.display="block";
+      };
+      renderJar();
+
+      // quiz
+      let qi=0, score=0, locked=false;
+      const quizProg=document.getElementById("quizProg");
+      const quizScore=document.getElementById("quizScore");
+      const quizQ=document.getElementById("quizQ");
+      const quizA=document.getElementById("quizA");
+      const quizReveal=document.getElementById("quizReveal");
+      const quizNext=document.getElementById("quizNext");
+
+      function renderQuiz(){
+        locked=false;
+        quizNext.disabled=true;
+        quizReveal.style.display="none";
+        quizReveal.textContent="";
+        quizProg.textContent = "Question " + (qi+1) + " of " + QUIZ.length;
+        quizScore.textContent = "Score " + score;
+        quizQ.textContent = QUIZ[qi].q;
+        quizA.innerHTML="";
+        QUIZ[qi].a.forEach((txt, idx)=>{
+          const b=document.createElement("button");
+          b.className="ansBtn";
+          b.textContent=txt;
+          b.onclick=()=>{
+            if(locked) return;
+            locked=true;
+            const correct = idx===QUIZ[qi].correct;
+            if(correct){ score++; b.classList.add("good"); }
+            else{ b.classList.add("bad"); }
+            [...quizA.children].forEach((el, j)=>{
+              if(j===QUIZ[qi].correct) el.classList.add("good");
+            });
+            quizReveal.textContent = QUIZ[qi].reveal;
+            quizReveal.style.display="block";
+            quizNext.disabled=false;
+            quizScore.textContent = "Score " + score;
+          };
+          quizA.appendChild(b);
+        });
+      }
+
+      quizNext.onclick=()=>{
+        if(qi < QUIZ.length-1){
+          qi++;
+          renderQuiz();
+        } else {
+          if(score===QUIZ.length) runConfetti();
+          qi=0;
+          score=0;
+          renderQuiz();
+        }
+      };
+      document.getElementById("quizReplay").onclick=()=>{
+        qi=0; score=0; renderQuiz();
+      };
+      renderQuiz();
+
+      // cake candles + mic
+      const candleWrap=document.getElementById("candles");
+      const meterFill=document.getElementById("meterFill");
+      const meterVal=document.getElementById("meterVal");
+      const wishBox=document.getElementById("wishBox");
+      let lit=[true,true,true,true,true];
+      let micOn=false;
+      let raf=null;
+      let stream=null;
+      let analyser=null;
+      let data=null;
+      let lastBlow=0;
+
+      function renderCandles(){
+        candleWrap.innerHTML="";
+        lit.forEach((on, i)=>{
+          const c=document.createElement("div");
+          c.className="candle";
+          const flame=document.createElement("div");
+          flame.className="flame"+(on?"":" off");
+          const stick=document.createElement("div");
+          stick.className="stick";
+          c.appendChild(flame);
+          c.appendChild(stick);
+          candleWrap.appendChild(c);
+        });
+        const allOut = lit.every(x=>!x);
+        wishBox.style.display = allOut ? "block" : "none";
+        if(allOut) runConfetti();
+      }
+      renderCandles();
+
+      function blowOne(){
+        const idx = lit.findIndex(x=>x);
+        if(idx===-1) return;
+        lit[idx]=false;
+        renderCandles();
+      }
+
+      function stopMic(){
+        if(raf) cancelAnimationFrame(raf);
+        raf=null;
+        if(stream) stream.getTracks().forEach(t=>t.stop());
+        stream=null;
+        micOn=false;
+        document.getElementById("btnMic").textContent="Turn on mic";
+        meterFill.style.width="0%";
+        meterVal.textContent="0%";
+      }
+
+      async function startMic(){
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({audio:true});
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AudioCtx();
+          const src = audioCtx.createMediaStreamSource(stream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 1024;
+          src.connect(analyser);
+          data = new Uint8Array(analyser.frequencyBinCount);
+          micOn=true;
+          document.getElementById("btnMic").textContent="Stop mic";
+
+          const tick=(t)=>{
+            analyser.getByteTimeDomainData(data);
+            let sum=0;
+            for(let i=0;i<data.length;i++){
+              const v=(data[i]-128)/128;
+              sum += v*v;
+            }
+            const rms=Math.sqrt(sum/data.length);
+            const level = Math.max(0, Math.min(100, Math.round(rms*220)));
+            meterFill.style.width = level + "%";
+            meterVal.textContent = level + "%";
+
+            if(level>55 && t-lastBlow>650){
+              lastBlow=t;
+              blowOne();
+            }
+
+            raf=requestAnimationFrame(tick);
+          };
+          raf=requestAnimationFrame(tick);
+        }catch(e){
+          stopMic();
+          alert("Mic permission blocked. Use the I blew button.");
+        }
+      }
+
+      document.getElementById("btnMic").onclick=()=>{ micOn ? stopMic() : startMic(); };
+      document.getElementById("btnBlew").onclick=()=> blowOne();
+      document.getElementById("btnResetCake").onclick=()=>{ stopMic(); lit=[true,true,true,true,true]; renderCandles(); };
+
+      // confetti
+      const confettiCanvas=document.getElementById("confetti");
+      const ctx=confettiCanvas.getContext("2d");
+      function resize(){
+        confettiCanvas.width = Math.floor(confettiCanvas.clientWidth * devicePixelRatio);
+        confettiCanvas.height = Math.floor(confettiCanvas.clientHeight * devicePixelRatio);
+        ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function runConfetti(){
+        resize();
+        const w = confettiCanvas.clientWidth;
+        const h = confettiCanvas.clientHeight;
+        const pieces = Array.from({length:260}).map(()=>({
+          x: Math.random()*w,
+          y: -20 - Math.random()*h,
+          vx: -1.2 + Math.random()*2.4,
+          vy: 2.2 + Math.random()*4.2,
+          r: Math.random()*Math.PI,
+          vr: -0.12 + Math.random()*0.24,
+          s: 4 + Math.random()*10,
+          o: 0.6 + Math.random()*0.4
+        }));
+        const start = performance.now();
+
+        function tick(t){
+          const age = t-start;
+          ctx.clearRect(0,0,w,h);
+          for(const p of pieces){
+            p.x += p.vx;
+            p.y += p.vy;
+            p.r += p.vr;
+            p.vy += 0.012;
+            if(p.y > h+30){
+              p.y = -30;
+              p.x = Math.random()*w;
+              p.vy = 2.2 + Math.random()*4.2;
+            }
+            ctx.globalAlpha = p.o;
+            ctx.save();
+            ctx.translate(p.x,p.y);
+            ctx.rotate(p.r);
+            ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s);
+            ctx.restore();
+          }
+          ctx.globalAlpha = 1;
+          if(age < 6500) requestAnimationFrame(tick);
+          else ctx.clearRect(0,0,w,h);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      document.getElementById("btnConfetti").onclick = runConfetti;
+      document.getElementById("btnConfetti2").onclick = runConfetti;
+    </script>
+  </body>
+</html>
